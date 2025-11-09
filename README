@@ -1,0 +1,48 @@
+Crea un entorno virtual
+python -m venv venv
+
+Actívalo
+venv\Scripts\activate
+
+
+Instala FastAPI y Uvicorn (servidor para ejecutar la API)
+pip install fastapi uvicorn
+
+
+También instalaremos dependencias que usaremos más adelante
+pip install pydantic sqlalchemy psycopg2-binary python-jose passlib[bcrypt] fastapi-cors
+
+Estructura de carpetas
+mkdir app\models, app\schemas, app\routes, app\services, app\utils
+
+Estructura esperada
+
+backend/
+│
+├── app/
+│   ├── main.py                # Punto de entrada (inicia FastAPI)
+│   ├── config/                # Configuración de la aplicación
+│   │   ├── __init__.py
+│   │   └── connection.py      # Conexión con PostgreSQL
+│   ├── models/                # Modelos SQLAlchemy
+│   ├── schemas/               # Validaciones con Pydantic
+│   ├── routes/                # Rutas / controladores (endpoints)
+│   ├── services/              # Lógica de negocio (cálculos CO₂, etc.)
+│   ├── utils/                 # Funciones auxiliares (auth, JWT, etc.)
+│   └── __init__.py
+│
+├── alembic/                   # Migraciones automáticas
+├── .env                       # Variables de entorno (DB, JWT, etc.)
+├── requirements.txt
+└── README.md
+
+Crear __init__.py en cada carpeta para que Python las reconozca como módulos
+# Crea los archivos __init__.py en cada carpeta dentro de app/
+ni app\__init__.py -Force
+ni app\models\__init__.py -Force
+ni app\schemas\__init__.py -Force
+ni app\routes\__init__.py -Force
+ni app\services\__init__.py -Force
+ni app\utils\__init__.py -Force
+
+
